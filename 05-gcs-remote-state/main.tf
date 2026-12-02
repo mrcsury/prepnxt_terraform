@@ -8,8 +8,8 @@ terraform {
     }
   }
 
-  # Stage 1: leave this commented while creating the VM and bucket locally.
-  # Stage 2: uncomment this backend and run `terraform init -migrate-state`.
+  # To migrate state to GCS, uncomment this block after commenting out
+  # the local backend in additional.tf, then run `terraform init -migrate-state`.
   # backend "gcs" {
   #   bucket = "project-5d14303c-195f-4cf8-8be-tfstate-task5"
   #   prefix = "task5/terraform/state"
@@ -67,5 +67,9 @@ resource "google_storage_bucket" "terraform_state" {
     enabled = true
   }
 }
+
+
+
+
 
 
