@@ -1,0 +1,11 @@
+# Terraform working directories and downloaded providers
+**/.terraform/*
+
+# Terraform state and plan files
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Terraform crash logs
+crash.log
+crash.*.log
