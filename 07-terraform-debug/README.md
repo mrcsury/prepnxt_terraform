@@ -18,17 +18,17 @@ From this folder, initialize and enable debug logging:
 ```sh
 terraform init
 export TF_LOG=DEBUG
-export TF_LOG_PATH=terraform-debug.log
+export TF_LOG_PATH=terraform-debug.txt
 terraform plan
 terraform apply
 ```
 
 The apply is expected to fail because the machine type is intentionally invalid.
-Terraform writes debug logs to `terraform-debug.log`. Search for the useful
+Terraform writes debug logs to `terraform-debug.txt`. Search for the useful
 error context:
 
 ```sh
-rg -i "error|machine type|invalid" terraform-debug.log
+rg -i "error|machine type|invalid" terraform-debug.txt
 ```
 
 `TF_LOG` controls log detail. `TF_LOG_PATH` saves the logs to a file. The log
@@ -56,3 +56,4 @@ Unset the debug variables after the exercise:
 ```sh
 unset TF_LOG TF_LOG_PATH
 ```
+
