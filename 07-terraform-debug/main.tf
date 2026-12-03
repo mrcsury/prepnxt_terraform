@@ -1,10 +1,10 @@
 terraform {
-  required_version = ">= 1.5.0"
+  required_version = ">= 1.17.2, < 2.0.0"
 
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "~> 6.0"
+      version = "~> 8.12"
     }
   }
 }
@@ -35,7 +35,7 @@ variable "zone" {
 
 resource "google_compute_instance" "debug" {
   name         = "debug-practice-vm"
-  machine_type = "e2-micro" # Intentional error for the debugging exercise
+  machine_type = "e2-micro"
   zone         = var.zone
 
   boot_disk {
@@ -49,3 +49,15 @@ resource "google_compute_instance" "debug" {
     access_config {}
   }
 }
+resource "google_storage_bucket" "debug" {
+  name                        = "debug-practice-bucket"
+  location                    = var.region
+  storage_class               = "STANDARD"
+  uniform_bucket_level_access = true
+  force_destroy               = false
+
+  versioning {
+    enabled = true
+  }
+}
+

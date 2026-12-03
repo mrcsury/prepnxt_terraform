@@ -1,23 +1,31 @@
-# Commands — Task 7: Terraform debug logging
+# Commands — Task 7: upgrade provider with existing resources
 
-Run in Git Bash:
+From Git Bash:
 
 ```sh
 cd 07-terraform-debug
-gcloud auth application-default login   # one time, if ADC is not configured
-terraform init
+terraform version
+terraform state pull > state-before-provider-upgrade.tfstate
+terraform init -upgrade
+terraform version
+terraform plan
+```
+
+Review the plan. Do not apply changes unless you intend them. The state backup
+and debug log are ignored by Git.
+
+Optional debug logging:
+
+```sh
 export TF_LOG=DEBUG
 export TF_LOG_PATH=terraform-debug.txt
 terraform plan
-terraform apply   # expected to fail while machine_type is e2-micro-invalid
-rg -i "error|machine type|invalid" terraform-debug.txt
+grep -nEi 'Error:|\[ERROR\]|failed' terraform-debug.txt
+unset TF_LOG TF_LOG_PATH
 ```
 
-After examining the error, set `machine_type = "e2-micro"` in `main.tf` and run:
+If the CLI is below the required version, upgrade it separately in PowerShell:
 
-```sh
-terraform plan
-terraform apply
-terraform destroy
-unset TF_LOG TF_LOG_PATH
+```powershell
+winget upgrade Hashicorp.Terraform
 ```

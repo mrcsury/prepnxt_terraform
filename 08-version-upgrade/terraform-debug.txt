@@ -1,0 +1,33 @@
+2026-12-03T11:50:40.527+0530 [INFO]  Terraform version: 1.17.2
+2026-12-03T11:50:40.527+0530 [DEBUG] using github.com/hashicorp/go-tfe v1.112.0
+2026-12-03T11:50:40.527+0530 [DEBUG] using github.com/hashicorp/hcl/v2 v2.24.0
+2026-12-03T11:50:40.527+0530 [DEBUG] using github.com/hashicorp/terraform-svchost v0.2.1
+2026-12-03T11:50:40.527+0530 [DEBUG] using github.com/zclconf/go-cty v1.18.1
+2026-12-03T11:50:40.527+0530 [INFO]  Go runtime version: go1.26.10
+2026-12-03T11:50:40.527+0530 [INFO]  CLI args: []string{"C:\\Users\\csure\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe\\terraform.exe", "init", "-upgrade"}
+2026-12-03T11:50:40.532+0530 [DEBUG] Attempting to open CLI config file: C:\Users\csure\AppData\Roaming\terraform.rc
+2026-12-03T11:50:40.533+0530 [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-12-03T11:50:40.533+0530 [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-12-03T11:50:40.533+0530 [DEBUG] ignoring non-existing provider search directory C:\Users\csure\AppData\Roaming\terraform.d\plugins
+2026-12-03T11:50:40.537+0530 [DEBUG] ignoring non-existing provider search directory C:\Users\csure\AppData\Roaming\HashiCorp\Terraform\plugins
+2026-12-03T11:50:40.537+0530 [INFO]  CLI command args: []string{"init", "-upgrade"}
+2026-12-03T11:50:40.540+0530 [DEBUG] Using GOMAXPROCS=8 for policy evaluation parallelism
+2026-12-03T11:50:40.540+0530 [DEBUG] ReferenceTransformer: "var.project_id" references: []
+2026-12-03T11:50:40.540+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2026-12-03T11:50:40.540+0530 [DEBUG] ReferenceTransformer: "var.zone" references: []
+2026-12-03T11:50:40.540+0530 [DEBUG] ReferenceTransformer: "" references: []
+2026-12-03T11:50:40.540+0530 [DEBUG] Starting graph walk: walkInit
+2026-12-03T11:50:40.542+0530 [DEBUG] checking for provisioner in "."
+2026-12-03T11:50:40.542+0530 [DEBUG] checking for provisioner in "C:\\Users\\csure\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe"
+2026-12-03T11:50:40.543+0530 [DEBUG] Using GOMAXPROCS=8 for policy evaluation parallelism
+2026-12-03T11:50:40.543+0530 [DEBUG] ReferenceTransformer: "var.region" references: []
+2026-12-03T11:50:40.543+0530 [DEBUG] ReferenceTransformer: "" references: []
+2026-12-03T11:50:40.543+0530 [DEBUG] ReferenceTransformer: "var.zone" references: []
+2026-12-03T11:50:40.543+0530 [DEBUG] ReferenceTransformer: "var.project_id" references: []
+2026-12-03T11:50:40.543+0530 [DEBUG] Starting graph walk: walkInit
+2026-12-03T11:50:40.544+0530 [DEBUG] Service discovery for registry.terraform.io at https://registry.terraform.io/.well-known/terraform.json
+2026-12-03T11:50:40.646+0530 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/google/versions
+2026-12-03T11:50:40.707+0530 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/google/8.12.0/download/windows/amd64
+2026-12-03T11:50:40.762+0530 [DEBUG] GET https://releases.hashicorp.com/terraform-provider-google/8.12.0/terraform-provider-google_8.12.0_SHA256SUMS
+2026-12-03T11:50:40.831+0530 [DEBUG] GET https://releases.hashicorp.com/terraform-provider-google/8.12.0/terraform-provider-google_8.12.0_SHA256SUMS.72D7468F.sig
+2026-12-03T11:50:42.011+0530 [DEBUG] Provider signed by 34365D9472D7468F HashiCorp Security (hashicorp.com/security) <security@hashicorp.com>

@@ -1,59 +1,72 @@
-# Scenario 7: debug a Terraform apply error
+# Scenario 7: upgrade versions and check existing infrastructure
 
-This exercise deliberately uses the invalid machine type `e2-micro-invalid` so
-Terraform/GCP returns an error during instance creation. No VM should be created
-from the failed request. After inspecting the error, correct the type to
-`e2-micro` and apply successfully if you want to complete the VM exercise.
+This task upgrades the Google provider selection for the resources in this
+folder and checks whether the newer provider changes Terraform's plan. The
+Terraform CLI was reported as v1.17.2; the configuration requires v1.17.2 or
+newer (below v2.0.0). The Google provider constraint is `~> 8.12`.
 
-## Run with debug logging (Git Bash)
+## Check and upgrade versions
 
-Authenticate with Application Default Credentials if needed:
+The Terraform CLI and Google provider are upgraded separately. If your CLI is
+below v1.17.2, upgrade it using your installation method. For a Windows WinGet
+installation, run in PowerShell:
 
-```sh
-gcloud auth application-default login
+```powershell
+winget upgrade Hashicorp.Terraform
 ```
 
-From this folder, initialize and enable debug logging:
+From this folder in Git Bash, inspect the current versions and back up the
+current state before changing the provider selection:
 
 ```sh
-terraform init
+terraform version
+terraform state pull > state-before-provider-upgrade.tfstate
+terraform init -upgrade
+terraform version
+```
+
+`terraform init -upgrade` selects the newest provider allowed by `~> 8.12` and
+updates `.terraform.lock.hcl`. Keep the lock file so later runs use the same
+provider version.
+
+## Compare the plan
+
+Run:
+
+```sh
+terraform plan
+```
+
+Review the proposed actions against the state before upgrading. A provider
+upgrade does not itself modify cloud resources; `plan` reports any changes
+Terraform would make if applied. Do not apply a replacement or update unless
+you intend it.
+
+The debug log showed the VM is already in state, while the bucket creation
+failed because the project requires uniform bucket-level access. The bucket is
+therefore still absent from state and may appear as a create action in the plan.
+
+## Debug logging (optional)
+
+To capture logs for another plan:
+
+```sh
 export TF_LOG=DEBUG
 export TF_LOG_PATH=terraform-debug.txt
 terraform plan
-terraform apply
 ```
 
-The apply is expected to fail because the machine type is intentionally invalid.
-Terraform writes debug logs to `terraform-debug.txt`. Search for the useful
-error context:
+Search the log with Git Bash `grep` if `rg` is not installed:
 
 ```sh
-rg -i "error|machine type|invalid" terraform-debug.txt
+grep -nEi 'Error:|\[ERROR\]|failed' terraform-debug.txt
 ```
 
-`TF_LOG` controls log detail. `TF_LOG_PATH` saves the logs to a file. The log
-file is ignored by Git; avoid sharing raw logs because they can contain request
-and configuration details.
-
-## Fix and finish
-
-Change the machine type in `main.tf` from `e2-micro-invalid` to `e2-micro`, then
-run:
-
-```sh
-terraform plan
-terraform apply
-```
-
-Review the plan and type `yes` to create the VM. When finished:
-
-```sh
-terraform destroy
-```
-
-Unset the debug variables after the exercise:
+Turn logging off when done:
 
 ```sh
 unset TF_LOG TF_LOG_PATH
 ```
 
+State and debug logs can contain sensitive information; keep the backup and log
+files out of version control.
